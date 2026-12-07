@@ -1,0 +1,77 @@
+.movie-details {
+    min-height: calc(100svh - 64px);
+    background: var(--bg);
+    color: var(--text);
+}
+
+.movie-details-container {
+    width: min(1120px, 100%);
+    margin: 0 auto;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.movie-details-back { color: var(--text-h); font-size: 14px; }
+.movie-details-back:hover { color: #f84464; }
+.movie-details-status { display: flex; flex-direction: column; align-items: center; gap: 20px; padding-block: 64px; }
+.movie-details-hero { background: radial-gradient(ellipse at top right, #4b2636, #1b1c25 70%); color: #fff; }
+.movie-details-hero-inner { display: flex; align-items: center; gap: 48px; padding-block: 40px; }
+.movie-details-poster { display: block; width: 280px; max-width: 100%; height: auto; object-fit: contain; border-radius: 14px; box-shadow: 0 16px 40px #0005; flex-shrink: 0; }
+.movie-details-poster-fallback { display: grid; aspect-ratio: 2 / 3; place-items: center; background: #30313d; color: #ddd; }
+.movie-details-summary { min-width: 0; }
+.movie-details-eyebrow { color: #ff91a5; font-size: 12px; letter-spacing: 2px; font-weight: 600; }
+.movie-details-summary h1 { color: #fff; font-size: clamp(32px, 5vw, 56px); line-height: 1.12; font-weight: 750; margin: 16px 0 24px; overflow-wrap: anywhere; }
+.movie-details-rating { display: inline-flex; align-items: center; gap: 12px; padding: 14px 22px; border: 1px solid #ffffff20; border-radius: 12px; background: #ffffff0d; color: #d9d9e0; }
+.movie-details-rating strong { font-size: 24px; color: #fff; }
+.movie-details-star { font-size: 28px; color: #f84464; }
+.movie-details-cast { padding-block: 40px 56px; }
+.movie-details-cast h2 { margin-bottom: 24px; font-weight: 700; }
+.movie-details-cast-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 24px; margin: 0; padding: 0; list-style: none; }
+.movie-details-cast-list li { padding: 24px 16px; text-align: center; border: 1px solid var(--border); border-radius: 14px; }
+.movie-details-initials { display: grid; place-items: center; width: 72px; height: 72px; margin: 0 auto 16px; border-radius: 50%; background: #ffe8ed; color: #ba2945; font-size: 24px; font-weight: 600; }
+.movie-details-cast-list h3 { color: var(--text-h); font-size: 16px; margin: 0 0 6px; }
+.movie-details-cast-list p { font-size: 14px; line-height: 1.5; }
+
+.movie-details-theatres { padding-block: 40px; }
+.movie-theatres-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 28px; }
+.movie-theatres-heading h2 { margin: 8px 0; font-size: clamp(24px, 3vw, 30px); font-weight: 750; }
+.movie-theatres-heading p { font-size: 14px; }
+.movie-theatres-heading .movie-theatres-eyebrow { color: #d42b50; font-size: 11px; font-weight: 750; letter-spacing: 1.8px; }
+.movie-theatres-count { flex-shrink: 0; padding: 6px 12px; border: 1px solid var(--border); border-radius: 30px; font-size: 12px; color: var(--text-h); }
+.movie-details-theatre-list { display: grid; gap: 20px; padding: 0; margin: 0; list-style: none; }
+.movie-details-theatre-list > li { border: 1px solid var(--border); border-radius: 18px; overflow: hidden; overflow-wrap: anywhere; background: var(--bg); box-shadow: 0 5px 20px #00000005; }
+.movie-theatre-header { display: flex; align-items: center; gap: 16px; padding: 24px; }
+.movie-theatre-avatar { display: grid; place-items: center; flex-shrink: 0; width: 48px; height: 48px; border-radius: 14px; background: #f8446410; color: #d42b50; font-size: 22px; font-weight: 750; }
+.movie-theatre-info { min-width: 0; }
+.movie-theatre-info h3 { margin: 0 0 5px; color: var(--text-h); font-size: 18px; line-height: 1.4; }
+.movie-theatre-info p { font-size: 13px; line-height: 1.6; }
+.movie-theatre-shows { padding: 0 24px; }
+.movie-details-screening { display: grid; grid-template-columns: 140px minmax(0, 1fr); gap: 24px; padding: 22px 0; border-top: 1px solid var(--border); }
+.movie-theatre-price { display: flex; flex-direction: column; align-items: flex-start; }
+.movie-theatre-price > span, .movie-theatre-times-label { font-size: 11px; font-weight: 650; letter-spacing: .6px; text-transform: uppercase; }
+.movie-theatre-price strong { color: var(--text-h); font-size: 24px; line-height: 1.5; margin-top: 4px; }
+.movie-theatre-price small { font-size: 11px; }
+.movie-theatre-time-list { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.movie-theatre-time { padding: 9px 15px; border: 1px solid #24865b40; border-radius: 8px; background: #24865b08; color: #207449; font-size: 13px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.movie-theatre-footer { display: flex; justify-content: flex-end; padding: 16px 24px; background: var(--social-bg); border-top: 1px solid var(--border); }
+.movie-theatre-book.ant-btn { height: 42px; padding-inline: 24px; border-radius: 9px; background: #d92e51; border-color: #d92e51; font-weight: 650; box-shadow: none; }
+.movie-theatre-book.ant-btn:hover { background: #bd2342 !important; border-color: #bd2342 !important; }
+.movie-theatres-empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 40px 24px; text-align: center; border: 1px dashed var(--border); border-radius: 16px; font-size: 14px; }
+.movie-theatres-empty h3 { margin: 0; color: var(--text-h); }
+
+@media (prefers-color-scheme: dark) {
+    .movie-theatres-heading .movie-theatres-eyebrow, .movie-theatre-avatar { color: #ff91a5; }
+    .movie-theatre-time { color: #82dcb0; border-color: #82dcb045; background: #82dcb008; }
+}
+
+@media (max-width: 600px) {
+    .movie-theatres-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+    .movie-theatre-header { padding: 20px 16px; gap: 12px; }
+    .movie-theatre-shows { padding-inline: 16px; }
+    .movie-details-screening { grid-template-columns: 1fr; gap: 16px; }
+    .movie-theatre-footer { padding: 16px; }
+    .movie-theatre-book.ant-btn { width: 100%; }
+    .movie-details-hero-inner { flex-direction: column; gap: 28px; align-items: flex-start; }
+    .movie-details-poster { width: min(240px, 100%); align-self: center; }
+    .movie-details-cast-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
