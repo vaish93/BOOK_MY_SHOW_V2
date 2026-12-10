@@ -11,11 +11,14 @@ const {ApiError} = require('./core/ApiError');
 const app = express();
 
 app.use(express.json());
-app.use(cors({
-    origin: ['http://localhost:5173', 'http://localhost:5174'],
-    methods: ['GET', 'POST', 'PATCH','PUT','DELETE']
-}));
+// app.use(cors({
+//     origin: ['http://localhost:5173', 'http://localhost:5174'],
+//     methods: ['GET', 'POST', 'PATCH','PUT','DELETE']
+// }));
 
+app.use(cors())
+
+app
 app.use(movieRoutes);
 app.use(userRoutes);
 app.use(theatreRoutes);
