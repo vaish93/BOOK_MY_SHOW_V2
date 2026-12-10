@@ -1,10 +1,12 @@
 const express = require('express');
 const User = require('../models/User')
-const  {BadRequestError}  = require('../core/ApiError');
+const  {BadRequestError, NotFoundError}  = require('../core/ApiError');
 const bcrypt = require('bcrypt');
 const ApiResponse =require('../core/ApiResponse');
 const jwt = require('jsonwebtoken');
 const {isLoggedIn} = require('../middleware/user');
+const crypto = require('crypto');
+const MailgunClient = require('../lib/MailgunClient');
 
 const router = express.Router();
 
@@ -66,4 +68,63 @@ router.get('/profile' , isLoggedIn , async(req,res) =>{
     console.log(user);
     res.json(ApiResponse.build(true, {email: user.email, role: user.role}, 'User Profile'));
 });
+
+router.post('/forgot-password',async(req,res)=>{
+    const {email} = req.body;
+    const user = await User.findOne({ email})
+
+    if(!user){
+        throw new BadRequestError('Invalid Email')
+    }
+
+    //generate and save the token to the user
+    const token = crypto.randomBytes(8).toString('hex');
+
+    //we can hash the token and store so that if db is compromised , token values are not exposed
+    user.resetPasswordToken = token ;
+    user.resetPasswordExpiry =  Date.now() + 10 * 60 * 1000;
+
+    await user.save();
+
+    //generate the password reset url 
+    const url =     `${process.env.CLIENT_URL}/reset-password?token=${token}`;
+    console.log(url);
+
+    //send url via email to the user
+    const emailText =   `
+    <p>Hi 👋</p>
+    <p>Please click on the following link to reset your password:</p>
+    <a href= "${url}">Reset Password</a>
+`;
+    await MailgunClient.sendEmail(user.email, 'Reset Password' , emailText )
+    
+    res.json(ApiResponse.build(true,'reset password link sent ','reset password link sent'));
+     
+});
+
+router.post('/reset-password',async(req,res)=>{
+    const{password,token} = req.body;
+
+    const user = await User.findOne({ resetPasswordToken: token})
+
+    if(!user){
+        throw new NotFoundError('User not found');
+    }
+
+    // if user is found then token is valid but we need to check the expiry 
+    if(new Date().getTime() > user.resetPasswordExpiry){
+        throw new BadRequestError('Token has expired');
+    }
+
+    const newHash = await bcrypt.hash(password,12)
+    user.password = newHash;
+    user.resetPasswordToken = null;
+    user.resetPasswordExpiry = null;
+    await user.save();
+
+    res.json(ApiResponse.build(true, 'Password reset successfully' , 'password reset successfully'));
+
+});
+
+
 module.exports = router;

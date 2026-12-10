@@ -76,6 +76,16 @@ export const loginUser = async (userCreds) => {
     return res.data;
 }
 
+export const requestPasswordReset = async (email) => {
+    const res = await axios.post(`${BASE_URL}/forgot-password`, { email });
+    return res.data;
+};
+
+export const resetPassword = async ({ password, token }) => {
+    const res = await axios.post(`${BASE_URL}/reset-password`, { password, token });
+    return res.data;
+};
+
 export const fetchProfile = async () => {
     const res = await axios.get(`${BASE_URL}/profile`, authConfig());
     return res.data;

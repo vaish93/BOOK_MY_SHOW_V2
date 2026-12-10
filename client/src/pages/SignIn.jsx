@@ -4,7 +4,7 @@ import {Link} from 'react-router'
 import UserContext from '../context/user-context'
 
 const SignIn = ()=>{
-    const {form} = Form.useForm();
+    const [form] = Form.useForm();
     const {login} = useContext(UserContext);
 
     const onFinish = (values)=>{
@@ -40,8 +40,12 @@ const SignIn = ()=>{
                         <Input.Password placeholder="Enter your password" />
                     </Form.Item>    
 
+                    <div style={{ textAlign: 'right', marginBottom: 16 }}>
+                        <Link to="/forgot-password">Forgot password?</Link>
+                    </div>
+
                     <Form.Item>
-                        <Button type= "primary" htmlType="Submit" block>
+                        <Button type= "primary" htmlType="submit" block>
                             Sign In
                         </Button>
                     </Form.Item>

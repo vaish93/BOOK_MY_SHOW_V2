@@ -18,7 +18,12 @@ const userSchema = new mongoose.Schema({
         type:String,
         enum :['Admin', 'Partner', 'User'],
         default : 'User'
-    }
+    },
+    resetPasswordToken: {
+        type: String,
+        unique: true
+    },
+    resetPasswordExpiry: Number
     }, {versionKey : false , timestamps :true});
 
 

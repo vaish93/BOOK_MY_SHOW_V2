@@ -8,6 +8,8 @@ import AllTheatres from './pages/AllTheatres'
 import TheatreDetails from './pages/TheatreDetails'
 import CreateTheatre from './pages/CreateTheatre'
 import Checkout, { PaymentReturn } from './pages/Checkout'
+import ForgotPassword from './pages/ForgotPassword'
+import ResetPassword from './pages/ResetPassword'
 
 const App = () => {
   return (
@@ -22,6 +24,8 @@ const App = () => {
           <Route path="/theatres/:id" element={<TheatreDetails />} />
           <Route path = "/signin" element = {<SignIn/>} />
           <Route path = "/signup" element = {<SignUp/>}/>
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
       </Routes>
     </Layout>
   )
