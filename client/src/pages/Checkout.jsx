@@ -7,6 +7,7 @@ import { createPayment, fetchPaymentStatus } from '../lib/apis';
 import useHttp from '../hooks/useHttp';
 
 const publishableKey = import.meta.env.VITE_STRIPE_PUBLISHABLE_KEY;
+
 const stripePromise = publishableKey ? loadStripe(publishableKey) : null;
 
 function Checkout() {
