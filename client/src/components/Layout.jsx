@@ -26,41 +26,30 @@ const AppLayout = (props) => {
     return (
         <AntLayout>
 
-            <Header
-                style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    background: '#F84464',
-                }}
-            >
+            <Header className="bms-header">
+                <div className="bms-header-inner">
+                    <Link to="/" className="bms-logo" aria-label="BookMyShow home">
+                        <span className="bms-logo-mark" aria-hidden="true">B</span>
+                        <span className="bms-logo-word">BookMy<span>Show</span></span>
+                    </Link>
 
-                <Link
-                    to="/"
-                    style={{
-                        color: '#fff',
-                        fontWeight: 700,
-                        fontSize: 22,
-                    }}
-                >
-                    BookMyShow
-                </Link>
+                    <div className="bms-header-tagline">Every seat has a story.</div>
 
-                <div
-                    style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: 8,
-                    }}
-                >
+                    <nav className="bms-header-nav" aria-label="Main navigation">
+                        <Link to="/" className="bms-nav-link">Movies</Link>
+                        {['Admin', 'Partner'].includes(user?.role) && (
+                            <Link to="/theatres" className="bms-nav-link">Theatres</Link>
+                        )}
+                    </nav>
+
+                    <div className="bms-header-actions">
 
                     {isAuthenticated ? (
                         <>
                             {['Admin', 'Partner'].includes(user?.role) && (
                                 <>
-                                    <Link to="/theatres" style={{ color: '#fff', whiteSpace: 'nowrap' }}>All Theatres</Link>
                                     <Link to="/theatres/create">
-                                        <Button type="default" size="small" style={{ background: '#fff', color: '#F84464' }}>
+                                        <Button className="bms-create-button" type="default" size="middle">
                                             Create Theatre
                                         </Button>
                                     </Link>
@@ -86,10 +75,7 @@ const AppLayout = (props) => {
                                 type="default"
                                 size="small"
                                 shape="round"
-                                style={{
-                                    background: '#fff',
-                                    color: '#F84464',
-                                }}
+                                className="bms-logout-button"
                                 onClick={logout}
                             >
                                 Logout
@@ -100,8 +86,8 @@ const AppLayout = (props) => {
                             <Link to="/signin">
                                 <Button
                                     type="default"
-                                    size="small"
-                                    style={{ background: '#fff' }}
+                                    size="middle"
+                                    className="bms-auth-button"
                                 >
                                     Sign In
                                 </Button>
@@ -110,8 +96,8 @@ const AppLayout = (props) => {
                             <Link to="/signup">
                                 <Button
                                     type="default"
-                                    size="small"
-                                    style={{ background: '#fff' }}
+                                    size="middle"
+                                    className="bms-signup-button"
                                 >
                                     Sign Up
                                 </Button>
@@ -119,8 +105,8 @@ const AppLayout = (props) => {
                         </>
                     )}
 
+                    </div>
                 </div>
-
             </Header>
 
             <Content>
