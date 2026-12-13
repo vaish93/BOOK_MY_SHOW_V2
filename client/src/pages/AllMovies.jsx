@@ -33,10 +33,8 @@ const MovieBanner = ({ movies }) => {
                 to={`/movies/${movie._id}`}
                 aria-label={`View details for ${movie.title}`}
             >
-                {movie.posterUrl ? (
-                    <img className="movie-banner-image" src={movie.posterUrl} alt={`${movie.title} banner`} />
-                ) : (
-                    <div className="movie-banner-image movie-banner-image-fallback" role="img" aria-label="Movie image unavailable">🎬</div>
+                {movie.posterUrl && (
+                    <img className="movie-banner-poster" src={movie.posterUrl} alt={`${movie.title} poster`} />
                 )}
                 <div className="movie-banner-shade" />
                 <div className="movie-banner-copy" key={movie._id || activeIndex}>
