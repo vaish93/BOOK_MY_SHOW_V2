@@ -9,6 +9,9 @@ const bookingSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Movie'
     },
+    showDate: {
+    type: Date
+    },
     user: {
         type: mongoose.Schema.Types.ObjectId,
         ref: 'User'

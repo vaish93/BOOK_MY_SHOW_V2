@@ -5,6 +5,7 @@ const theatreRoutes = require('./routes/theatre');
 const screeningRoutes = require('./routes/screenings');
 const bookingRoutes = require('./routes/bookings');
 const paymentRoutes = require('./routes/payments')
+const chatRoutes = require("./routes/chat");
 const cors = require('cors');
 const {ApiError} = require('./core/ApiError');
 
@@ -25,6 +26,7 @@ app.use(theatreRoutes);
 app.use(screeningRoutes);
 app.use(bookingRoutes);
 app.use(paymentRoutes);
+app.use(chatRoutes);
 
 
 //global exception handling

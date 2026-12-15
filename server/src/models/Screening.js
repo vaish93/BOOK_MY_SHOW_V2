@@ -13,6 +13,9 @@ const screeningSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId,
         ref: 'Movie'
     },
+    showDate: {
+    type: Date
+    },
     price: {
         type: Number,
         min: 0

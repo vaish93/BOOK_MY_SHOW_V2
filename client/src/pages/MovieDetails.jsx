@@ -56,23 +56,36 @@ const MovieTheatres = ({ movieId }) => {
                                 </div>
                             </div>
                             <div className="movie-theatre-shows">
-                            {theatre.screenings.map(screening => (
-                                <div className="movie-details-screening" key={screening._id}>
-                                    <div className="movie-theatre-price">
-                                        <span>Ticket price</span>
-                                        <strong>{screening.price != null ? `₹${Number(screening.price).toLocaleString('en-IN', { maximumFractionDigits: 2 })}` : 'Not provided'}</strong>
-                                        <small>per ticket</small>
-                                    </div>
-                                    <div className="movie-theatre-times">
-                                        <span className="movie-theatre-times-label">Show timings</span>
-                                        <div className="movie-theatre-time-list">
-                                            {screening.showTimings?.length ? screening.showTimings.map((time, index) => (
-                                                <span className="movie-theatre-time" key={`${time}-${index}`}>{formatShowTime(time)}</span>
-                                            )) : <span>Timings not provided</span>}
+                                {theatre.screenings.map(screening => (
+                                    <div className="movie-details-screening" key={screening._id}>
+                                        <div className="movie-theatre-price">
+                                            <span>Ticket price</span>
+                                            <strong>{screening.price != null ? `₹${Number(screening.price).toLocaleString('en-IN', { maximumFractionDigits: 2 })}` : 'Not provided'}</strong>
+                                            <small>per ticket</small>
+                                        </div>
+                                        <div className="movie-theatre-times">
+                                            {screening.showDate && (
+                                                <div style={{ marginBottom: 12 }}>
+                                                    <span className="movie-theatre-times-label">Screening date</span>
+                                                    <div>
+                                                        <time dateTime={screening.showDate.slice(0, 10)}>
+                                                            {new Date(`${screening.showDate.slice(0, 10)}T00:00:00`).toLocaleDateString(
+                                                                'en-IN',
+                                                                { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }
+                                                            )}
+                                                        </time>
+                                                    </div>
+                                                </div>
+                                            )}
+                                            <span className="movie-theatre-times-label">Show timings</span>
+                                            <div className="movie-theatre-time-list">
+                                                {screening.showTimings?.length ? screening.showTimings.map((time, index) => (
+                                                    <span className="movie-theatre-time" key={`${time}-${index}`}>{formatShowTime(time)}</span>
+                                                )) : <span>Timings not provided</span>}
+                                            </div>
                                         </div>
                                     </div>
-                                </div>
-                            ))}
+                                ))}
                             </div>
                             <div className="movie-theatre-footer">
                                 <Button className="movie-theatre-book" type="primary" htmlType="button" onClick={() => setBookingTheatre(theatre)}>Book Ticket <span aria-hidden="true">→</span></Button>

@@ -30,6 +30,7 @@ const TheatreDetailsContent = ({ id }) => {
         movieId: values.movieId,
         price: values.price,
         showTimings: parseTimes(values.showTimings),
+        showDate: values.showDate,
     });
 
     const theatre = data?.theatre;
@@ -66,6 +67,9 @@ const TheatreDetailsContent = ({ id }) => {
                         <Form.Item name="movieId" label="Movie" rules={[{ required: true, message: 'Select a movie' }]}>
                             <Select placeholder="Select a movie" loading={moviesLoading}
                                 options={movieList.map(movie => ({ value: movie._id, label: movie.title }))} />
+                        </Form.Item>
+                        <Form.Item name="showDate" label="Screening date" rules={[{ required: true, message: 'Select a screening date' }]}>
+                        <Input type="date" />
                         </Form.Item>
                         <Form.Item name="price" label="Ticket price" rules={[
                             { required: true, message: 'Enter a ticket price' },
