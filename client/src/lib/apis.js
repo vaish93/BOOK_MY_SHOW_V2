@@ -91,8 +91,8 @@ export const fetchProfile = async () => {
     return res.data;
 }
 
-export const sendChatMessage = async (message) => {
-    const res = await axios.post(`${BASE_URL}/chat`, { message });
+export const sendChatMessage = async (messages) => {
+    const res = await axios.post(`${BASE_URL}/chat`, { messages });
 
     return {
         payload: res.data.data,

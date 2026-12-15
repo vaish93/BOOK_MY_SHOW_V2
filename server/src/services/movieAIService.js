@@ -1,7 +1,7 @@
 const { ChatGroq } = require("@langchain/groq");
 const { z } = require("zod");
 const { tool } = require("@langchain/core/tools");
-const { SystemMessage, HumanMessage, ToolMessage } = require("@langchain/core/messages");
+const { SystemMessage, HumanMessage, AIMessage, ToolMessage } = require("@langchain/core/messages");
 const Movie = require("../models/Movie");
 const Screening = require("../models/Screening");
 const Booking = require("../models/Booking");
@@ -144,7 +144,7 @@ const movieChatLlm = llm.bindTools([
     findShowAvailabilityTool
 ]);
 
-const chatAboutMovies = async (userQuery) => {
+const chatAboutMovies = async (conversation) => {
     const messages = [
         new SystemMessage(
             [
@@ -162,10 +162,15 @@ const chatAboutMovies = async (userQuery) => {
       "If the movie title or date is missing, ask the user for it. Do not guess availability.",
       "When reporting availability, use only the tool results and include the theatre, date, showtime, available seats, and ticket price.",
         "If no matching shows are returned, clearly say no screenings were found for that movie and date.",
-        "If the seat count is unknown, say it is unavailable; do not estimate."
+        "If the seat count is unknown, say it is unavailable; do not estimate.",
+        "Use the previous messages in this conversation to understand follow-up questions."
     ].join(" ")
         ),
-        new HumanMessage(userQuery)
+                ...conversation.map(({ role, text }) =>
+            role === "assistant"
+                ? new AIMessage(text)
+                : new HumanMessage(text)
+        )
     ];
 
     const aiMessage = await movieChatLlm.invoke(messages);
